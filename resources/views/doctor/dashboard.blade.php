@@ -4,14 +4,20 @@
 
 @section('title', 'Dashboard — MyApp')
 @section('page-title', 'Dashboard')
-@section('breadcrumb', 'Welcome back, John 👋')
+@section('breadcrumb') 'Welcome back, Dr. {{ Auth::user()->name }} 👋' 
+@endsection
 
 @section('content')
 
     {{-- Alert Example --}}
-    
+   
 
     {{-- Two Column Layout --}}
+
+     
+
+
+
   
 
         {{-- Quick Actions Panel --}}

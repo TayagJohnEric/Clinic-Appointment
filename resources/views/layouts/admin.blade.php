@@ -29,8 +29,12 @@
         {{-- Sidebar --}}
         @include('partials.admin.sidebar')
 
+        {{-- Mobile Bottom Navigation --}}
+         @include('partials.admin.bottom-nav')
+
+
         {{-- Main Content Area --}}
-        <main class="flex-1 ml-60 p-8">
+        <main class="flex-1 lg:ml-60 p-8 pb-20 lg:pb-8">
 
             {{-- Page Header (title + breadcrumb) --}}
             @hasSection('page-title')

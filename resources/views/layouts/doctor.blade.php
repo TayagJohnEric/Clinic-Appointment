@@ -16,7 +16,7 @@
         code { font-family: 'DM Mono', monospace; }
     </style>
 
-    {{-- Page-specific styles --}}
+    {{-- Page-specific styles   --}}
     @stack('styles')
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased">
@@ -29,8 +29,11 @@
         {{-- Sidebar --}}
         @include('partials.doctor.sidebar')
 
+        {{-- Mobile Bottom Navigation --}}
+       @include('partials.doctor.bottom-nav')
+
         {{-- Main Content Area --}}
-       <main class="flex-1 lg:ml-60 p-8">
+       <main class="flex-1 lg:ml-60 p-8 pb-20 lg:pb-8">
 
             {{-- Page Header (title + breadcrumb) --}}
             @hasSection('page-title')
@@ -49,10 +52,42 @@
     </div>
 
     {{-- Footer --}}
-    @include('partials.footer')
+   {{-- @include('partials.footer')--}}
 
-    {{-- Page-specific scripts --}}
-    @stack('scripts')
+   <script>
+    function openSidebar() {
+        const sidebar = document.getElementById('main-sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        backdrop.classList.add('opacity-100');
+        document.body.classList.add('overflow-hidden', 'lg:overflow-auto');
+    }
+
+    function closeSidebar() {
+        const sidebar = document.getElementById('main-sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        backdrop.classList.remove('opacity-100');
+        document.body.classList.remove('overflow-hidden');  
+    }
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById('main-sidebar');
+        if (sidebar.classList.contains('-translate-x-full')) {
+            openSidebar();
+        } else {
+            closeSidebar();
+        }
+    }
+
+            </script>
+
+
+@stack('scripts')
 
 </body>
 </html>

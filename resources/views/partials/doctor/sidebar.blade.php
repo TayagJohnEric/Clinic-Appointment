@@ -90,39 +90,19 @@
 
     </nav>
 
-    <div class="pt-4 border-t border-gray-100 px-3 pb-6">
-        <form method="POST" action="{{ url('/logout') }}">
-            @csrf
-            <button type="submit"
-                class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-500 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors group">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                </svg>
-                Logout
-            </button>
-        </form>
-    </div>
+   <div class="pt-4 border-t border-gray-100 px-3 pb-20 lg:pb-6 lg:hidden">
+    <form method="POST" action="{{ url('/logout') }}">
+        @csrf
+        <button type="submit"
+            class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-500 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors group">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+            Logout
+        </button>
+    </form>
+</div>
 
 </aside>
 
-<script>
-    function openSidebar() {
-        const sidebar = document.getElementById('main-sidebar');
-        const backdrop = document.getElementById('sidebar-backdrop');
 
-        sidebar.classList.remove('-translate-x-full');
-        backdrop.classList.remove('opacity-0', 'pointer-events-none');
-        backdrop.classList.add('opacity-100');
-        document.body.classList.add('overflow-hidden', 'lg:overflow-auto');
-    }
-
-    function closeSidebar() {
-        const sidebar = document.getElementById('main-sidebar');
-        const backdrop = document.getElementById('sidebar-backdrop');
-
-        sidebar.classList.add('-translate-x-full');
-        backdrop.classList.add('opacity-0', 'pointer-events-none');
-        backdrop.classList.remove('opacity-100');
-        document.body.classList.remove('overflow-hidden');
-    }
-</script>

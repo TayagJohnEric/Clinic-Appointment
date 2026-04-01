@@ -1,0 +1,8 @@
+
+
+
+
+<button {{ $attributes }}>
+   {{ $slot }}
+</button>
+
